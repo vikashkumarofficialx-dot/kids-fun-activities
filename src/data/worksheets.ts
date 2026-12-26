@@ -1,0 +1,525 @@
+import type { ClassLevel, LocalizedText, Worksheet, WorksheetTopic } from "./types";
+
+export const WORKSHEET_CLASSES: Array<{
+  id: ClassLevel;
+  label: LocalizedText;
+  ageHint: string;
+}> = [
+  { id: "nursery", label: { en: "Nursery", hi: "नर्सरी" }, ageHint: "3–4 yrs" },
+  { id: "lkg", label: { en: "LKG", hi: "एल.के.जी." }, ageHint: "4–5 yrs" },
+  { id: "ukg", label: { en: "UKG", hi: "यू.के.जी." }, ageHint: "5–6 yrs" },
+  { id: "class-1", label: { en: "Class 1", hi: "कक्षा 1" }, ageHint: "6–7 yrs" },
+  { id: "class-2", label: { en: "Class 2", hi: "कक्षा 2" }, ageHint: "7–8 yrs" },
+];
+
+export const WORKSHEET_TOPICS: Array<{
+  id: WorksheetTopic;
+  label: LocalizedText;
+  accent: "coral" | "teal" | "marigold" | "plum" | "sky";
+}> = [
+  { id: "english", label: { en: "English", hi: "अंग्रेज़ी" }, accent: "sky" },
+  { id: "hindi", label: { en: "Hindi", hi: "हिंदी" }, accent: "coral" },
+  { id: "maths", label: { en: "Maths", hi: "गणित" }, accent: "marigold" },
+  { id: "logic", label: { en: "Logic & Puzzles", hi: "तर्क और पहेलियाँ" }, accent: "plum" },
+  { id: "creativity", label: { en: "Art & Creativity", hi: "कला और रचनात्मकता" }, accent: "teal" },
+  { id: "evs-culture", label: { en: "EVS & Culture", hi: "परिवेश और संस्कृति" }, accent: "teal" },
+];
+
+export const CLASS_LABEL_MAP = new Map(WORKSHEET_CLASSES.map((c) => [c.id, c]));
+export const TOPIC_LABEL_MAP = new Map(WORKSHEET_TOPICS.map((t) => [t.id, t]));
+
+export const WORKSHEETS: Worksheet[] = [
+  // ======================== ENGLISH (4) ========================
+  {
+    id: "ws-lines",
+    slug: "pre-writing-line-tracing",
+    title: { en: "Pre-Writing Lines & Waves", hi: "सीधी और लहरदार रेखा अभ्यास" },
+    description: {
+      en: "Gentle straight, zig-zag, and wavy tracing paths to build steady first pencil control.",
+      hi: "पेंसिल पकड़ और हाथ के नियंत्रण के लिए सीधी, टेढ़ी और लहरदार बिंदु रेखाएँ।",
+    },
+    category: "literacy",
+    topic: "english",
+    classes: ["nursery", "lkg"],
+    ages: ["4-5"],
+    durationMinutes: 10,
+    kind: "line-tracing",
+    skillTag: { en: "Fine Motor & Pre-Writing", hi: "लेखन तैयारी" },
+    parentTip: {
+      en: "Let kids trace slowly with a thick crayon — accuracy matters less than joyful flow!",
+      hi: "मोटे क्रेयॉन से आराम से फेरने दें — धीरे और खुश होकर लिखना ज़रूरी है!",
+    },
+  },
+  {
+    id: "ws-abc",
+    slug: "alphabet-sound-match",
+    title: { en: "Alphabet & Indian Picture Match", hi: "अक्षर और भारतीय चित्र मिलान" },
+    description: {
+      en: "Draw lines from letters A, B, K, M, T to familiar home objects like Aam, Kite & Matka.",
+      hi: "अक्षरों को आम, पतंग, मटका जैसी परिचित चीज़ों के चित्रों से जोड़ें।",
+    },
+    category: "literacy",
+    topic: "english",
+    classes: ["lkg", "ukg"],
+    ages: ["4-5", "5-6"],
+    durationMinutes: 10,
+    kind: "alphabet-match",
+    skillTag: { en: "Phonics", hi: "ध्वनि पहचान" },
+    parentTip: {
+      en: "Say the first sound slowly together: 'Mmm... Mango / आम!'",
+      hi: "पहली आवाज़ धीरे-धीरे साथ बोलें: 'म्... मटका / मैंगो!'",
+    },
+  },
+  {
+    id: "ws-vowels",
+    slug: "short-vowel-phonics-fill",
+    title: { en: "Short Vowel Phonics (a, e, i, o, u)", hi: "अंग्रेज़ी स्वर भरें (a, e, i, o, u)" },
+    description: {
+      en: "Fill in the missing middle vowel to complete simple three-letter CVC words like c_t, p_n, s_n.",
+      hi: "छूटा हुआ स्वर (a, e, i, o, u) भरकर आसान तीन-अक्षर वाले अंग्रेज़ी शब्द पूरे करें।",
+    },
+    category: "literacy",
+    topic: "english",
+    classes: ["ukg", "class-1"],
+    ages: ["5-6", "6-8"],
+    durationMinutes: 12,
+    kind: "vowel-sounds",
+    skillTag: { en: "CVC Reading & Spelling", hi: "शब्द पठन और वर्तनी" },
+    parentTip: {
+      en: "Stretch each middle sound aloud ('c-aaa-t') so ears hear the right vowel naturally.",
+      hi: "बीच की आवाज़ थोड़ा खींचकर बोलें ताकि बच्चा सही स्वर आसानी से पहचान सके।",
+    },
+  },
+  {
+    id: "ws-sentences",
+    slug: "my-home-mini-sentences",
+    title: { en: "My Home — Mini Sentences", hi: "मेरा घर — छोटे वाक्य बनाएँ" },
+    description: {
+      en: "Use the word bank to complete simple everyday sentences and draw one line about yourself.",
+      hi: "शब्द सूची से सही शब्द चुनकर छोटे वाक्य पूरे करें और अपने बारे में एक वाक्य लिखें।",
+    },
+    category: "literacy",
+    topic: "english",
+    classes: ["class-1", "class-2"],
+    ages: ["6-8"],
+    durationMinutes: 15,
+    kind: "sentence-build",
+    skillTag: { en: "Sentence Formation", hi: "वाक्य रचना" },
+    parentTip: {
+      en: "Remind kids gently: start with a capital letter and end with a full stop dot.",
+      hi: "याद दिलाएँ: वाक्य बड़े अक्षर से शुरू करें और अंत में पूर्ण विराम (.) लगाएँ।",
+    },
+  },
+
+  // ======================== HINDI (5) ========================
+  {
+    id: "ws-swar",
+    slug: "hindi-swar-trace",
+    title: { en: "Hindi Swar Trace (अ – ऊ)", hi: "हिंदी स्वर लिखें (अ – ऊ)" },
+    description: {
+      en: "Big, gentle dotted Hindi vowels with picture hints for confident first strokes.",
+      hi: "पहले अभ्यास के लिए बड़े बिंदु वाले हिंदी स्वर और चित्र संकेत।",
+    },
+    category: "literacy",
+    topic: "hindi",
+    classes: ["nursery", "lkg"],
+    ages: ["4-5", "5-6"],
+    durationMinutes: 15,
+    kind: "swar-trace",
+    skillTag: { en: "Pre-Writing & Swar", hi: "लेखन और स्वर" },
+    parentTip: {
+      en: "Trace with one finger first before holding a crayon or pencil!",
+      hi: "पेंसिल पकड़ने से पहले एक बार उंगली से अक्षर पर फेरने को कहें!",
+    },
+  },
+  {
+    id: "ws-vyanjan",
+    slug: "hindi-vyanjan-trace",
+    title: { en: "Hindi Vyanjan Trace (क – च)", hi: "हिंदी व्यंजन लिखें (क – च)" },
+    description: {
+      en: "Clean dotted Hindi consonants with familiar Indian words — कमल, खरगोश, गमला, घर, चम्मच.",
+      hi: "परिचित शब्दों के साथ बिंदु वाले व्यंजन — कमल, खरगोश, गमला, घर, चम्मच।",
+    },
+    category: "literacy",
+    topic: "hindi",
+    classes: ["lkg", "ukg"],
+    ages: ["4-5", "5-6"],
+    durationMinutes: 15,
+    kind: "hindi-vyanjan-trace",
+    skillTag: { en: "Varnamala Writing", hi: "वर्णमाला लेखन" },
+    parentTip: {
+      en: "Draw the top sleeping line (शिरोरेखा) last — it keeps letters neat and proud!",
+      hi: "ऊपर की सीधी रेखा (शिरोरेखा) सबसे अंत में खींचने की आदत डालें!",
+    },
+  },
+  {
+    id: "ws-hindi-ginti",
+    slug: "hindi-ginti-match",
+    title: { en: "Hindi Ginti Match (१–१० / 1–10)", hi: "हिंदी गिनती मिलान (1–10)" },
+    description: {
+      en: "Match Hindi number words (एक, दो, तीन…) to numerals and Devanagari digits.",
+      hi: "हिंदी संख्या शब्दों (एक, दो, तीन…) को अंकों और देवनागरी संख्याओं से मिलाएँ।",
+    },
+    category: "literacy",
+    topic: "hindi",
+    classes: ["lkg", "ukg", "class-1"],
+    ages: ["4-5", "5-6", "6-8"],
+    durationMinutes: 12,
+    kind: "hindi-ginti",
+    skillTag: { en: "Bilingual Numbers", hi: "द्विभाषी गिनती" },
+    parentTip: {
+      en: "Count stairs or spoons aloud in Hindi while matching each pair.",
+      hi: "मिलान करते समय घर के चम्मच या सीढ़ियाँ हिंदी में गिनते चलें।",
+    },
+  },
+  {
+    id: "ws-two-letter",
+    slug: "hindi-two-letter-words",
+    title: { en: "Hindi Two-Letter Words", hi: "दो अक्षर वाले हिंदी शब्द" },
+    description: {
+      en: "Join two gentle Hindi letters to read & write simple words like घर, फल, नल, बस, जल.",
+      hi: "दो अक्षर जोड़कर आसान शब्द पढ़ना और लिखना सीखें जैसे घर, फल, नल, बस, जल।",
+    },
+    category: "literacy",
+    topic: "hindi",
+    classes: ["ukg", "class-1"],
+    ages: ["5-6", "6-8"],
+    durationMinutes: 15,
+    kind: "hindi-two-letter",
+    skillTag: { en: "Early Hindi Reading", hi: "प्रारंभिक हिंदी पठन" },
+    parentTip: {
+      en: "Say each letter separately first, then blend them smoothly like a train joining coaches.",
+      hi: "पहले दोनों अक्षर अलग बोलें, फिर रेलगाड़ी के डिब्बों की तरह मिलाकर पढ़ें।",
+    },
+  },
+  {
+    id: "ws-matra-aa",
+    slug: "hindi-aa-ki-matra",
+    title: { en: "Hindi Aa Ki Matra (ा)", hi: "आ की मात्रा (ा) के शब्द" },
+    description: {
+      en: "Add the 'ा' matra sound to turn simple letters into आम, कान, नाम, ताला, माला.",
+      hi: "'ा' की मात्रा जोड़कर नए शब्द बनाना और लिखना सीखें — आम, कान, नाम, ताला, माला।",
+    },
+    category: "literacy",
+    topic: "hindi",
+    classes: ["class-1", "class-2"],
+    ages: ["6-8"],
+    durationMinutes: 15,
+    kind: "hindi-matra-aa",
+    skillTag: { en: "Matra Fluency", hi: "मात्रा अभ्यास" },
+    parentTip: {
+      en: "Open the mouth wide and gently say 'आाा' to feel how the matra stretches the sound!",
+      hi: "थोड़ा मुँह खोलकर 'आाा' बोलें ताकि बच्चा मात्रा की लंबी ध्वनि महसूस करे!",
+    },
+  },
+
+  // ======================== MATHS (6) ========================
+  {
+    id: "ws-fruit-count",
+    slug: "count-indian-fruits",
+    title: { en: "Count the Bazaar Fruits", hi: "बाज़ार के फल गिनें" },
+    description: {
+      en: "Count simple ink-saver groups of mangoes, bananas, apples & oranges and circle the number.",
+      hi: "आम, केले, सेब और संतरे गिनें और सही संख्या पर गोला लगाएँ।",
+    },
+    category: "math",
+    topic: "maths",
+    classes: ["nursery", "lkg"],
+    ages: ["4-5", "5-6"],
+    durationMinutes: 10,
+    kind: "fruit-count",
+    skillTag: { en: "Counting 1–10", hi: "गिनती 1–10" },
+    parentTip: {
+      en: "Have your child touch each fruit once while counting aloud.",
+      hi: "बोलते समय हर फल पर एक बार उंगली रखकर गिनने को कहें।",
+    },
+  },
+  {
+    id: "ws-shapes",
+    slug: "shapes-in-my-home",
+    title: { en: "Shapes in My Home", hi: "मेरे घर के आकार" },
+    description: {
+      en: "Find circles, squares, triangles & rectangles around the house and sketch one inside each box.",
+      hi: "घर के चारों ओर गोल, चौकोर, त्रिकोण और आयत चीज़ें ढूँढें और बॉक्स में बनाएँ।",
+    },
+    category: "math",
+    topic: "maths",
+    classes: ["nursery", "lkg", "ukg"],
+    ages: ["4-5", "5-6"],
+    durationMinutes: 15,
+    kind: "home-shapes",
+    skillTag: { en: "Geometry", hi: "आकार ज्ञान" },
+    parentTip: {
+      en: "Hints: Roti (circle), Paratha (triangle), Window (rectangle), Carrom board (square).",
+      hi: "संकेत: रोटी (गोल), पराठा (त्रिकोण), खिड़की (आयत), कैरम बोर्ड (चौकोर)।",
+    },
+  },
+  {
+    id: "ws-compare",
+    slug: "compare-more-less-bigger",
+    title: { en: "More, Less & Comparing (> < =)", hi: "बड़ा, छोटा और तुलना (> < =)" },
+    description: {
+      en: "Count pairs of dots and circle which side has more — or write >, <, = inside the box.",
+      hi: "दोनों तरफ़ के बिंदु गिनें और ज़्यादा वाले पर गोला लगाएँ या >, <, = चिह्न लिखें।",
+    },
+    category: "math",
+    topic: "maths",
+    classes: ["lkg", "ukg", "class-1"],
+    ages: ["4-5", "5-6", "6-8"],
+    durationMinutes: 12,
+    kind: "compare-more-less",
+    skillTag: { en: "Number Comparison", hi: "संख्या तुलना" },
+    parentTip: {
+      en: "Tell kids the wide open mouth always loves eating the BIGGER number!",
+      hi: "बताएँ कि खुला हुआ मुँह हमेशा बड़ी संख्या की ओर खुलता है!",
+    },
+  },
+  {
+    id: "ws-stepping",
+    slug: "missing-stepping-stones",
+    title: { en: "Missing Numbers Stepping Stones", hi: "छूटी हुई संख्याएँ भरें" },
+    description: {
+      en: "Fill in missing numbers from 1 to 20 across stepping stones to cross the calm stream.",
+      hi: "छोटी नदी पार करने के लिए पत्थरों पर 1 से 20 तक छूटी हुई संख्याएँ लिखें।",
+    },
+    category: "math",
+    topic: "maths",
+    classes: ["ukg", "class-1"],
+    ages: ["5-6", "6-8"],
+    durationMinutes: 12,
+    kind: "stepping-numbers",
+    skillTag: { en: "Number Sequencing", hi: "संख्या क्रम" },
+    parentTip: {
+      en: "Whisper-count from 1 before guessing any blank stone.",
+      hi: "खाली पत्थर भरने से पहले 1 से धीरे-धीरे गिनती दोहराएँ।",
+    },
+  },
+  {
+    id: "ws-addition",
+    slug: "picture-addition-to-10",
+    title: { en: "Picture Addition (Up to 10)", hi: "चित्र जोड़ अभ्यास (10 तक)" },
+    description: {
+      en: "Count two friendly groups of circles, stars, and diamonds and write the total sum.",
+      hi: "दो समूहों के चित्र गिनें और कुल जोड़ खाली बॉक्स में लिखें।",
+    },
+    category: "math",
+    topic: "maths",
+    classes: ["ukg", "class-1"],
+    ages: ["5-6", "6-8"],
+    durationMinutes: 12,
+    kind: "single-addition",
+    skillTag: { en: "Early Addition", hi: "प्रारंभिक जोड़" },
+    parentTip: {
+      en: "Use real rajma beans or bottle caps beside the sheet for hands-on counting.",
+      hi: "शीट के पास असली राजमा या ढक्कन रखकर गिनने दें।",
+    },
+  },
+  {
+    id: "ws-subtraction",
+    slug: "cross-out-subtraction",
+    title: { en: "Cross-Out Subtraction", hi: "काटकर घटाना सीखें" },
+    description: {
+      en: "Draw a gentle 'X' over the shapes taken away and count how many remain!",
+      hi: "घटाने वाली संख्या के बराबर चित्रों पर हल्का 'X' लगाकर बचे हुए गिनें!",
+    },
+    category: "math",
+    topic: "maths",
+    classes: ["class-1", "class-2"],
+    ages: ["6-8"],
+    durationMinutes: 12,
+    kind: "simple-subtraction",
+    skillTag: { en: "Subtraction Concepts", hi: "घटाव की समझ" },
+    parentTip: {
+      en: "Turn each sum into a tiny story: '5 laddoos were on the plate; Dadu ate 2!'",
+      hi: "हर सवाल को छोटी कहानी बनाएँ: 'थाली में 5 लड्डू थे, दादू ने 2 खा लिए!'",
+    },
+  },
+  {
+    id: "ws-clock",
+    slug: "read-analog-clock",
+    title: { en: "Read the Clock (O'Clock & Half)", hi: "घड़ी पढ़ना सीखें" },
+    description: {
+      en: "Look at the short hour hand & long minute hand and write the matching time below each clock.",
+      hi: "छोटी और बड़ी सुई देखकर हर घड़ी के नीचे सही समय लिखें।",
+    },
+    category: "math",
+    topic: "maths",
+    classes: ["class-1", "class-2"],
+    ages: ["6-8"],
+    durationMinutes: 15,
+    kind: "clock-time",
+    skillTag: { en: "Telling Time", hi: "समय पहचान" },
+    parentTip: {
+      en: "Connect each time to daily life: 8:00 breakfast, 5:30 playtime, 9:00 bedtime!",
+      hi: "हर समय को रोज़ की दिनचर्या से जोड़ें: सुबह 8 बजे नाश्ता, शाम 5:30 खेल!",
+    },
+  },
+
+  // ======================== LOGIC & PUZZLES (4) ========================
+  {
+    id: "ws-odd-one",
+    slug: "circle-the-odd-one-out",
+    title: { en: "Circle the Odd One Out", hi: "अलग आकार पर गोला लगाएँ" },
+    description: {
+      en: "Spot the one shape that breaks each row's friendly rule and circle it cleanly.",
+      hi: "हर पंक्ति में जो एक आकार अलग है उसे ध्यान से खोजकर गोला लगाएँ।",
+    },
+    category: "logic",
+    topic: "logic",
+    classes: ["nursery", "lkg", "ukg"],
+    ages: ["4-5", "5-6"],
+    durationMinutes: 10,
+    kind: "odd-one-out",
+    skillTag: { en: "Classification & Focus", hi: "वर्गीकरण और ध्यान" },
+    parentTip: {
+      en: "Ask 'Why is it different?' — explaining reasoning boosts thinking skills!",
+      hi: "पूछें 'यह अलग क्यों है?' — कारण बताने से तर्कशक्ति तेज़ होती है!",
+    },
+  },
+  {
+    id: "ws-rangoli",
+    slug: "rangoli-pattern-complete",
+    title: { en: "Complete the Rangoli Pattern", hi: "रंगोली पैटर्न पूरा करें" },
+    description: {
+      en: "Spot the next shape in festive repeating rows and color them gently.",
+      hi: "पंक्ति में अगला आकार पहचानें, बनाएँ और हल्के रंग भरें।",
+    },
+    category: "logic",
+    topic: "logic",
+    classes: ["lkg", "ukg", "class-1"],
+    ages: ["4-5", "5-6", "6-8"],
+    durationMinutes: 15,
+    kind: "rangoli-pattern",
+    skillTag: { en: "Patterns & Symmetry", hi: "पैटर्न और समरूपता" },
+    parentTip: {
+      en: "Say the pattern out loud like a song: 'Circle, Diamond, Circle, ...'",
+      hi: "पैटर्न को गीत की तरह बोलें: 'गोला, हीरा, गोला, ...'",
+    },
+    festivalSlug: "diwali",
+  },
+  {
+    id: "ws-shadow",
+    slug: "shadow-match-friends",
+    title: { en: "Shadow Match Puzzle", hi: "सही परछाई मिलाएँ" },
+    description: {
+      en: "Look closely at outlines and match each friendly shape to its exact dark shadow.",
+      hi: "आकारों को ध्यान से देखकर उनकी सही काली परछाई से जोड़ें।",
+    },
+    category: "logic",
+    topic: "logic",
+    classes: ["nursery", "lkg", "ukg"],
+    ages: ["4-5", "5-6"],
+    durationMinutes: 10,
+    kind: "shadow-match",
+    skillTag: { en: "Visual Discrimination", hi: "सूक्ष्म अवलोकन" },
+    parentTip: {
+      en: "Follow up tonight by making hand shadows on a bedroom wall!",
+      hi: "रात को दीवार पर हाथ की परछाइयाँ बनाकर इस खेल को आगे बढ़ाएँ!",
+    },
+  },
+  {
+    id: "ws-maze",
+    slug: "maze-to-mango-tree",
+    title: { en: "Maze to the Mango Tree", hi: "आम के पेड़ तक रास्ता खोजें" },
+    description: {
+      en: "Help the little parrot wind calmly through the garden path to reach the mango tree.",
+      hi: "नन्हे तोते को बगीचे के रास्ते से आम के पेड़ तक पहुँचने में मदद करें।",
+    },
+    category: "logic",
+    topic: "logic",
+    classes: ["lkg", "ukg", "class-1", "class-2"],
+    ages: ["4-5", "5-6", "6-8"],
+    durationMinutes: 10,
+    kind: "mango-maze",
+    skillTag: { en: "Fine Motor & Planning", hi: "हाथ का नियंत्रण और योजना" },
+    parentTip: {
+      en: "Use a soft pencil so kids feel brave trying another path if they hit a wall.",
+      hi: "हल्की पेंसिल दें ताकि गलत रास्ता मिलने पर बच्चे दोबारा कोशिश करने से न डरें।",
+    },
+  },
+
+  // ======================== ART & CREATIVITY (2) ========================
+  {
+    id: "ws-festival-plate",
+    slug: "design-your-festival-plate",
+    title: { en: "Design Your Festival Thali", hi: "अपनी त्योहार की थाली सजाएँ" },
+    description: {
+      en: "Open-ended creative drawing sheet: decorate a festive thali with diyas, flowers, sweets or rakhi.",
+      hi: "रचनात्मक ड्राइंग शीट: दीये, फूल, मिठाई या राखी से अपनी त्योहार की थाली सजाएँ।",
+    },
+    category: "creativity",
+    topic: "creativity",
+    classes: ["nursery", "lkg", "ukg", "class-1", "class-2"],
+    ages: ["4-5", "5-6", "6-8"],
+    durationMinutes: 20,
+    kind: "festival-plate",
+    skillTag: { en: "Imagination & Culture", hi: "कल्पना और संस्कृति" },
+    parentTip: {
+      en: "Kids can glue torn colored paper bits or real flower petals onto the printed circle!",
+      hi: "बच्चे इस गोले में रंगीन कागज़ के टुकड़े या फूलों की पंखुड़ियाँ भी चिपका सकते हैं!",
+    },
+    festivalSlug: "raksha-bandhan",
+  },
+  {
+    id: "ws-feelings",
+    slug: "feelings-weather-checkin",
+    title: { en: "Today's Feelings Weather Chart", hi: "आज के मन का मौसम चार्ट" },
+    description: {
+      en: "Circle whether your heart feels sunny, rainy, windy, or rainbow — and draw why!",
+      hi: "गोला लगाएँ कि आज आपका मन धूप, बारिश, हवा या इंद्रधनुष जैसा है — और कारण बनाएँ!",
+    },
+    category: "creativity",
+    topic: "creativity",
+    classes: ["lkg", "ukg", "class-1", "class-2"],
+    ages: ["4-5", "5-6", "6-8"],
+    durationMinutes: 10,
+    kind: "feelings-weather",
+    skillTag: { en: "Social-Emotional Learning", hi: "भावनात्मक समझ" },
+    parentTip: {
+      en: "Fill one out for yourself too — kids love hearing grown-ups name feelings calmly.",
+      hi: "एक चार्ट अपने लिए भी भरें — बच्चों को बड़ों की भावनाएँ सुनना अच्छा लगता है।",
+    },
+  },
+
+  // ======================== EVS & CULTURE (2) ========================
+  {
+    id: "ws-kitchen-hunt",
+    slug: "kitchen-scavenger-checklist",
+    title: { en: "Indoor Kitchen Scavenger Sheet", hi: "घर के अंदर खोज सूची" },
+    description: {
+      en: "Clip this sheet to a notebook and tick off safe items you spot around the home.",
+      hi: "इसे कॉपी पर रखें और घर में दिखने वाली सुरक्षित चीज़ों पर निशान लगाते जाएँ।",
+    },
+    category: "culture",
+    topic: "evs-culture",
+    classes: ["nursery", "lkg", "ukg"],
+    ages: ["4-5", "5-6", "6-8"],
+    durationMinutes: 15,
+    kind: "kitchen-hunt",
+    skillTag: { en: "Observation & Vocabulary", hi: "अवलोकन और शब्द ज्ञान" },
+    parentTip: {
+      en: "A great rainy-day or Sunday morning mission with grandparents!",
+      hi: "बारिश के दिन या रविवार सुबह दादा-दादी के साथ बहुत मज़ेदार खेल!",
+    },
+  },
+  {
+    id: "ws-seasons",
+    slug: "match-india-seasons",
+    title: { en: "India's 3 Main Seasons Match", hi: "भारत के 3 मौसम मिलान" },
+    description: {
+      en: "Match Summer (गर्मी), Monsoon (बारिश), and Winter (सर्दी) with everyday clothes, foods & skies.",
+      hi: "गर्मी, बारिश और सर्दी को रोज़ के कपड़ों, खान-पान और आसमान के साथ मिलाएँ।",
+    },
+    category: "culture",
+    topic: "evs-culture",
+    classes: ["ukg", "class-1", "class-2"],
+    ages: ["5-6", "6-8"],
+    durationMinutes: 12,
+    kind: "india-seasons-evs",
+    skillTag: { en: "EVS & Seasons", hi: "पर्यावरण और मौसम ज्ञान" },
+    parentTip: {
+      en: "Ask kids which season brings their favorite fruit (mangoes, jamun, oranges)!",
+      hi: "बच्चों से पूछें कि किस मौसम में उनका पसंदीदा फल आता है (आम, जामुन, संतरा)!",
+    },
+  },
+];

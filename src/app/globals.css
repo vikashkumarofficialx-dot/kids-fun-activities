@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Authentic Indian print-editorial paper & ink palette */
+  --color-canvas: #faf6ee;
+  --color-surface: #fffdf9;
+  --color-cream: #f1eadc;
+  --color-cream-dark: #e4dac6;
+  --color-border-warm: #d9ceba;
+
+  --color-ink: #1a221e;
+  --color-ink-muted: #4b544e;
+  --color-ink-soft: #666f68;
+
+  /* Rich earthy pigments — not generic SaaS pastels */
+  --color-coral: #c8432d;        /* Vermilion / Terracotta */
+  --color-coral-dark: #a6321f;
+  --color-coral-soft: #f9e8e3;
+
+  --color-teal: #1f5c52;         /* Deep Botanical Neem-Teal */
+  --color-teal-dark: #16443c;
+  --color-teal-soft: #e4efe9;
+
+  --color-marigold: #e09a24;     /* Haldi / Marigold Ochre */
+  --color-marigold-dark: #b97810;
+  --color-marigold-soft: #fbf0d9;
+
+  --color-plum: #6d3b5e;         /* Jamun Plum */
+  --color-plum-dark: #532a47;
+  --color-plum-soft: #f2e8ef;
+
+  --color-sky: #1f4a5c;          /* Peacock Indigo */
+  --color-sky-dark: #153644;
+  --color-sky-soft: #e4edf1;
+
+  --font-display: var(--font-fraunces), var(--font-noto-devanagari), Georgia, serif;
+  --font-sans: var(--font-dm-sans), var(--font-noto-devanagari), system-ui, sans-serif;
+  --font-hand: var(--font-caveat), var(--font-noto-devanagari), cursive;
+  --font-hindi: var(--font-noto-devanagari), var(--font-dm-sans), system-ui, sans-serif;
+
+  --radius-card: 0.875rem;
+  --radius-pill: 9999px;
+  --shadow-card: 0 1px 0 rgba(26, 34, 30, 0.08);
+  --shadow-card-hover: 4px 4px 0 rgba(26, 34, 30, 0.9);
+  --shadow-press: 3px 3px 0 rgba(26, 34, 30, 0.92);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background-color: var(--color-canvas);
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Give Devanagari matras generous breathing room so glyphs never clip */
+html[lang="hi"] body {
+  line-height: 1.72;
+}
+
+html[lang="hi"] h1,
+html[lang="hi"] h2,
+html[lang="hi"] h3,
+html[lang="hi"] h4 {
+  font-family: var(--font-noto-devanagari), var(--font-fraunces), sans-serif;
+  line-height: 1.38;
+  letter-spacing: 0;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fine notebook dot-grid background for hero & daily slip */
+.paper-texture {
+  background-color: var(--color-canvas);
+  background-image: radial-gradient(rgba(26, 34, 30, 0.085) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Subtle ruled exercise-book lines */
+.ruled-paper {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    rgba(31, 74, 92, 0.1) 31px,
+    rgba(31, 74, 92, 0.1) 32px
+  );
+}
+
+/* Hand-stamped hairline border utility */
+.ink-card {
+  border: 1.5px solid rgba(26, 34, 30, 0.18);
+  box-shadow: 0 2px 0 rgba(26, 34, 30, 0.06);
+}
+
+.ink-card-lift {
+  border: 1.5px solid var(--color-ink);
+  box-shadow: 3px 3px 0 var(--color-ink);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.ink-card-lift:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--color-ink);
+}
+
+/* Clean focus rings */
+:focus-visible {
+  outline: 2.5px solid var(--color-sky);
+  outline-offset: 2px;
+}
+
+/* Hide scrollbars on horizontal chip rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Dedicated A4 ink-saver print stylesheet */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .no-print,
+  header,
+  footer,
+  nav {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-worksheet-sheet {
+    box-shadow: none !important;
+    border: 1.5px solid #222222 !important;
+    border-radius: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 12mm !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    background: #ffffff !important;
+  }
+
+  .print-activity-card {
+    box-shadow: none !important;
+    border: 1px solid #333333 !important;
+    padding: 10mm !important;
+    background: #ffffff !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
